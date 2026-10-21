@@ -60,10 +60,6 @@ A continuación se presenta el resumen de los comandos de Git utilizados a lo la
 | `git tag -a <nombre> -m "mensaje"` | Crea una etiqueta asignándole un título/mensaje descriptivo para identificar versiones del proyecto. |
 | `git push --tags` | Suben al repositorio remoto en GitHub las etiquetas (tags) creadas en la rama local. |
 
-# 📘 Wiki del Proyecto: Flujo de Trabajo con Git y GitHub
-
-Bienvenido a la documentación técnica de nuestro flujo de trabajo. Aquí encontrarás la guía paso a paso sobre cómo gestionar los cambios en el código utilizando tanto la **consola de comandos de Git** como el editor **Visual Studio Code (VSCode)**, además de un caso práctico de resolución de conflictos de integración (*merge*).
-
 ---
 
 ## 🛠️ Mi Flujo de Trabajo
