@@ -59,3 +59,168 @@ A continuación se presenta el resumen de los comandos de Git utilizados a lo la
 | `git pull` | Descarga e integra en la rama local los últimos cambios subidos al repositorio remoto. |
 | `git tag -a <nombre> -m "mensaje"` | Crea una etiqueta asignándole un título/mensaje descriptivo para identificar versiones del proyecto. |
 | `git push --tags` | Suben al repositorio remoto en GitHub las etiquetas (tags) creadas en la rama local. |
+
+## Mi Flujo de Trabajo
+
+Este es el proceso estandarizado desde que se modifica un archivo localmente hasta que los cambios quedan integrados en el repositorio remoto en GitHub.
+
+[ Modificación ] ➔ [ Staging ] ➔ [ Commit ] ➔ [ Sync/Pull ] ➔ [ Push a GitHub ]
+
+
+Paso 1: Modificar y guardar archivos
+
+Tras editar un archivo en el proyecto, guarda los cambios (Ctrl + S o Cmd + S).
+
+Consola Git:
+Puedes verificar qué archivos han cambiado ejecutando:
+
+git status
+
+
+VSCode:
+Verás un indicador numérico en el icono de Control de código fuente (Source Control) en el menú lateral izquierdo (Ctrl + Shift + G). Los archivos modificados se marcarán con una letra M (Modified).
+
+Paso 2: Preparar los cambios (Staging)
+
+El área de preparación (staging area) nos permite seleccionar exactamente qué cambios queremos incluir en la versión final.
+
+Consola Git:
+
+Para añadir un archivo específico:
+
+git add nombre_del_archivo.ext
+
+
+Para añadir todos los archivos modificados:
+
+git add .
+
+
+VSCode:
+
+Abre la pestaña Control de código fuente.
+
+Pasa el cursor sobre el archivo en la lista Cambios (Changes) y haz clic en el icono de suma + (Stage Changes).
+
+O haz clic en el icono + superior junto a la cabecera Cambios para añadir todos.
+
+Paso 3: Crear el punto de guardado (Commit)
+
+Registra los cambios preparados en el historial local con un mensaje claro y descriptivo.
+
+Consola Git:
+
+git commit -m "feat: añade validación al formulario de registro"
+
+
+VSCode:
+
+Escribe el mensaje de commit en el cuadro de texto superior ("Mensaje...").
+
+Presiona el botón azul Commit (o presiona Ctrl + Enter / Cmd + Enter).
+
+Paso 4: Sincronizar con el repositorio remoto (Pull)
+
+Antes de subir los cambios a GitHub, es buena práctica descargar e integrar los posibles cambios que hayan realizado otros colaboradores para evitar conflictos.
+
+Consola Git:
+
+git pull origin main
+
+
+(Sustituye main por la rama activa si estás trabajando en otra).
+
+VSCode:
+Haz clic en el botón Sincronizar cambios (Sync Changes) o despliega el menú de tres puntos ... de la sección Control de código fuente y selecciona Pull.
+
+Paso 5: Subir los cambios a GitHub (Push)
+
+Envía el commit guardado localmente hacia el repositorio en GitHub.
+
+Consola Git:
+
+git push origin main
+
+
+VSCode:
+Si no lo hiciste en el paso anterior, haz clic en Sincronizar cambios o dirígete al menú de tres puntos ... y selecciona Push.
+
+## Un problema que tuve: Resolución de un conflicto de Merge
+
+📌 ¿Qué pasó?
+
+Durante el desarrollo del proyecto, se dio una situación en la que la misma línea de un archivo (index.js) fue modificada de forma simultánea en dos ramas distintas:
+
+En la rama main, se actualizó el mensaje de bienvenida a: console.log("¡Bienvenido a la aplicación!");
+
+En la rama feature/header, se cambió ese mismo mensaje a: console.log("¡Hola! Te damos la bienvenida a la App");
+
+Al intentar fusionar la rama feature/header dentro de main ejecutando:
+
+git checkout main
+git merge feature/header
+
+
+Git detuvo el proceso automáticamente e informó del siguiente mensaje de error:
+
+AUTO-MERGING index.js
+CONFLICT (content): Merge conflict in index.js
+Automatic merge failed; fix conflicts and then commit the result.
+
+
+🔍 ¿Cómo se identificó y analizó el conflicto?
+
+Al abrir el archivo index.js, Git había insertado marcas de conflicto para delimitar ambas versiones:
+
+<<<<<<< HEAD
+console.log("¡Bienvenido a la aplicación!");
+=======
+console.log("¡Hola! Te damos la bienvenida a la App");
+>>>>>>> feature/header
+
+
+<<<<<<< HEAD: Indica el código que estaba en la rama actual (main).
+
+=======: Separa las dos versiones en conflicto.
+
+>>>>>>> feature/header: Indica el código proveniente de la rama que se intenta fusionar.
+
+🛠️ ¿Cómo se resolvió?
+
+Opción A: Desde la consola Git
+
+Abrí el archivo en el editor de texto y eliminé manualmente las marcas de conflicto (<<<<<<<, =======, >>>>>>>), unificando el código a la versión definitiva deseada:
+
+console.log("¡Hola! Te damos la bienvenida a nuestra aplicación web");
+
+
+Guardé el archivo.
+
+Marqué el conflicto como resuelto añadiendo el archivo al área de staging:
+
+git add index.js
+
+
+Completé la fusión creando el commit de merge:
+
+git commit -m "fix: resuelve conflicto de merge en index.js unificando mensaje de bienvenida"
+
+
+Subí el resultado final a GitHub:
+
+git push origin main
+
+
+Opción B: Desde el editor VSCode
+
+VSCode detecta automáticamente los conflictos y muestra botones de acción rápida (CodeLens) sobre las marcas:
+
+Accept Current Change: Mantiene la versión de main.
+
+Accept Incoming Change: Mantiene la versión de feature/header.
+
+Accept Both Changes: Mantiene ambas líneas.
+
+Compare Changes: Mantiene una vista dividida para comparar.
+
+En este caso, utilicé la interfaz visual de resolución de conflictos de VSCode (Merge Editor), ajusté el código resultante para combinar las dos ideas de forma coherente, hice clic en Stage Changes (+) y finalmente completé el Commit y Push.
